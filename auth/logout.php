@@ -1,6 +1,6 @@
 <?php
 // logout.php
-session_start();
+require_once '../includes/config.php';
 session_unset();
 session_destroy();
 
@@ -8,6 +8,6 @@ session_destroy();
 session_start();
 $_SESSION['message'] = "<div class='alert success'>Anda berhasil logout.</div>";
 
-header("Location: index.php");
+header("Location: " . BASE_URL . "index.php");
 exit();
 ?>

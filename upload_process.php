@@ -1,8 +1,8 @@
 <?php
-require_once 'config.php';
+require_once 'includes/config.php';
 
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] != 'Creator' && $_SESSION['role'] != 'Admin')) {
-    header("Location: index.php");
+    header("Location: " . BASE_URL . "index.php");
     exit();
 }
 
@@ -28,10 +28,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['publish'])) {
         $_SESSION['message'] = "<div class='alert error'>[SYSTEM] Error: " . $conn->error . "</div>";
     }
 
-    header("Location: upload.php");
+    header("Location: " . BASE_URL . "upload.php");
     exit();
 } else {
-    header("Location: upload.php");
+    header("Location: " . BASE_URL . "upload.php");
     exit();
 }
 ?>

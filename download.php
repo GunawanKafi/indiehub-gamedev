@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'includes/config.php';
 
 if (isset($_GET['id'])) {
     $id_game = (int)$_GET['id'];
@@ -22,9 +22,9 @@ if (isset($_GET['id'])) {
         header("Location: " . $file_url);
         exit();
     } else {
-        echo "<script>alert('Sistem: Game tidak ditemukan atau belum dipublikasikan.'); window.location.href='index.php';</script>";
+        echo "<script>alert('Sistem: Game tidak ditemukan atau belum dipublikasikan.'); window.location.href='" . BASE_URL . "index.php';</script>";
     }
 } else {
-    echo "<script>alert('Sistem: ID Game tidak valid.'); window.location.href='index.php';</script>";
+    echo "<script>alert('Sistem: ID Game tidak valid.'); window.location.href='" . BASE_URL . "index.php';</script>";
 }
 ?>
